@@ -117,7 +117,7 @@ pip install -r requirements.txt
 | `python main.py recommend "bad guy" --artist "Billie Eilish" -n 15 --same-genre` | Aynı türden 15 öneri |
 | `python main.py mood --energy 0.3 --valence 0.2 --acousticness 0.8` | Ruh haline göre öneri |
 | `python main.py compare "Blinding Lights" "Someone You Loved"` | İki şarkının ses özelliklerini karşılaştırır |
-| `pytest -v` | 30 test |
+| `pytest -v` | 41 test |
 
 ```
 $ python main.py analyze
@@ -244,7 +244,7 @@ spotify-music-analysis/
 │   ├── interactive.py                    # Plotly interaktif dashboard
 │   └── report.py                         # Markdown rapor + CSV tablolar
 │
-├── tests/                                # 30 test
+├── tests/                                # 41 test
 ├── .github/workflows/tests.yml           # GitHub Actions CI
 └── main.py                               # CLI: analyze, recommend, mood, compare
 ```
@@ -285,8 +285,11 @@ pytest -v
 | --- | --- |
 | `test_data.py` | Değer aralığı doğrulaması, farklı tarih biçimleri, ruh hali bölgeleri, tekilleştirme ve tür sayımı, popülerlik grupları |
 | `test_analysis.py` | Türleri net ayrışan **sentetik veriyle** model, öneri motoru ve kümelemenin doğru çalıştığının kanıtı (ör. kümeleme 3 sentetik grubu bulmalı) + gerçek veride tutarlılık kontrolleri |
+| `test_imports.py` | Tüm modüllerin her Python sürümünde içe aktarılabildiği ve CLI'ın kurulabildiği |
 
-Testler geliştirme sırasında gerçek bir hata yakaladı: popülerliği 0 olan şarkıların dışlanmasında `~True` ifadesi Python'da `-2` döndürdüğü için filtre hiç çalışmıyordu.
+Testler geliştirme sırasında iki gerçek hata yakaladı:
+- Popülerliği 0 olan şarkıların dışlanmasında `~True` ifadesi Python'da `-2` döndürdüğü için filtre hiç çalışmıyordu.
+- Python 3.12'de geçerli olan iç içe tırnaklı bir f-string, CI'da Python 3.10 ve 3.11'de `SyntaxError` verdi.
 
 Her push'ta GitHub Actions testleri Python 3.10, 3.11 ve 3.12 üzerinde çalıştırır.
 
