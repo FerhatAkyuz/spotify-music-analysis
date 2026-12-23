@@ -1,0 +1,11 @@
+ozellik,ozellik_tr,populer_ort,az_dinlenen_ort,fark_yuzde,cohens_d,p_degeri,etki
+instrumentalness,Enstrümantallik,0.0342,0.1181,-70.9907,-0.4039,0.0,Küçük
+duration_min,Süre (dk),3.6724,3.9128,-6.1453,-0.2435,0.0,Küçük
+energy,Enerji,0.679,0.713,-4.7752,-0.1916,0.0,İhmal edilebilir
+acousticness,Akustiklik,0.196,0.1567,25.078,0.1808,0.0,İhmal edilebilir
+loudness,Ses yüksekliği (dB),-6.4689,-6.9434,-6.8332,0.1637,0.0,İhmal edilebilir
+valence,Pozitiflik (valence),0.5282,0.5013,5.3722,0.1153,0.0,İhmal edilebilir
+liveness,Canlı kayıt,0.1802,0.196,-8.0534,-0.1039,0.0071,İhmal edilebilir
+danceability,Dans edilebilirlik,0.6624,0.6484,2.1546,0.0959,0.0,İhmal edilebilir
+tempo,Tempo (BPM),121.4353,120.6371,0.6617,0.0294,0.892,İhmal edilebilir
+speechiness,Konuşma oranı,0.1066,0.1055,1.0508,0.011,0.5885,İhmal edilebilir

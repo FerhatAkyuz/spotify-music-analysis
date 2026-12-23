@@ -1,0 +1,11 @@
+ozellik,ozellik_tr,pearson_r,spearman_r,p_degeri
+instrumentalness,Enstrümantallik,-0.1286,-0.1698,0.0
+duration_min,Süre (dk),-0.1075,-0.0828,0.0
+energy,Enerji,-0.0772,-0.0841,0.0
+acousticness,Akustiklik,0.0688,0.1002,0.0
+loudness,Ses yüksekliği (dB),0.0516,0.0612,0.0
+danceability,Dans edilebilirlik,0.0395,0.0392,0.0
+valence,Pozitiflik (valence),0.0375,0.0409,0.0
+liveness,Canlı kayıt,-0.0342,-0.0165,0.0
+speechiness,Konuşma oranı,0.0111,0.008,0.0761
+tempo,Tempo (BPM),0.0094,-0.0023,0.1317

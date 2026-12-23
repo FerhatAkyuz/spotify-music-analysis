@@ -1,0 +1,9 @@
+,PC1,PC2
+danceability,-0.021,0.618
+energy,0.617,-0.043
+speechiness,-0.005,0.356
+acousticness,-0.5,0.042
+instrumentalness,-0.076,-0.304
+valence,0.115,0.569
+loudness,0.564,0.037
+tempo,0.179,-0.265
