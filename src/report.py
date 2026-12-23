@@ -78,6 +78,8 @@ def build_report(tracks: pd.DataFrame, rows: pd.DataFrame, quality: dict,
                  clusters: ClusterResult) -> str:
     ov = analysis.overview(tracks, rows)
     dec = tables["on_yillara_gore_trendler"]
+    dur_80s = dec.loc["1980'ler", "duration_min"]
+    val_00s, val_10s = dec.loc["2000'ler", "valence"], dec.loc["2010'ler", "valence"]
     rec = SongRecommender.fit(tracks)
     examples = []
     for title, artist in [("Blinding Lights", "The Weeknd"), ("bad guy", "Billie Eilish"),
@@ -169,10 +171,10 @@ def build_report(tracks: pd.DataFrame, rows: pd.DataFrame, quality: dict,
         f"- **Loudness war:** Ortalama ses yüksekliği {dec.index[0]}'den {dec.index[-2]}'e "
         f"{dec['loudness'].iloc[0]:.1f} dB → {dec['loudness'].iloc[-2]:.1f} dB "
         f"(+{dec['loudness'].iloc[-2] - dec['loudness'].iloc[0]:.1f} dB).",
-        f"- **Şarkılar kısalıyor:** 1980'lerde ortalama {dec.loc["1980'ler", 'duration_min']:.2f} dk, "
+        f"- **Şarkılar kısalıyor:** 1980'lerde ortalama {dur_80s:.2f} dk, "
         f"2020'lerde {dec['duration_min'].iloc[-1]:.2f} dk.",
-        f"- **Müzik hüzünleniyor:** Pozitiflik 2000'lerde {dec.loc["2000'ler", 'valence']:.2f} iken "
-        f"2010'larda {dec.loc["2010'ler", 'valence']:.2f}.",
+        f"- **Müzik hüzünleniyor:** Pozitiflik 2000'lerde {val_00s:.2f} iken "
+        f"2010'larda {val_10s:.2f}.",
         "",
         "Not: Veri seti 2020'deki çalma listelerinden toplandığı için eski şarkılar o "
         "dönemin tamamını değil, bugün hâlâ dinlenen \"klasikleri\" temsil eder.",

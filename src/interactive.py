@@ -235,6 +235,7 @@ def build_dashboard(tracks: pd.DataFrame, result: GenreModelResult, clusters: Cl
                               config.ROOT_DIR / "docs" / "index.html"]
     ov = analysis.overview(tracks)
     dec = analysis.trends_by_decade(tracks)
+    dur_80s = dec.loc["1980'ler", "duration_min"]
 
     def kpi(label: str, value: str, sub: str) -> str:
         return (f'<div class="kpi"><div class="l">{html.escape(label)}</div>'
@@ -243,7 +244,7 @@ def build_dashboard(tracks: pd.DataFrame, result: GenreModelResult, clusters: Cl
     kpis = "".join([
         kpi("Şarkı", f"{ov['sarki']:,}".replace(",", "."), f"{ov['sanatci']:,} sanatçı".replace(",", ".")),
         kpi("Medyan süre", f"{ov['medyan_sure_dk']:.2f} dk".replace(".", ","),
-            f"1980'ler: {dec.loc["1980'ler", 'duration_min']:.2f} dk".replace(".", ",")),
+            f"1980'ler: {dur_80s:.2f} dk".replace(".", ",")),
         kpi("Loudness war", f"+{dec['loudness'].iloc[-2] - dec['loudness'].iloc[0]:.1f} dB".replace(".", ","),
             f"{dec.index[0]} → {dec.index[-2]}"),
         kpi("Tür tahmini", f"%{result.accuracy * 100:.0f}", f"rastgele: %{result.baseline_accuracy * 100:.0f}"),

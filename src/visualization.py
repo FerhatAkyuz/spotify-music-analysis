@@ -313,6 +313,7 @@ def create_dashboard(tracks: pd.DataFrame, result: GenreModelResult,
                      clusters: ClusterResult, path: Path) -> Path:
     ov = analysis.overview(tracks)
     dec = analysis.trends_by_decade(tracks)
+    dur_80s = dec.loc["1980'ler", "duration_min"]
     fig = plt.figure(figsize=(18, 14))
     gs = fig.add_gridspec(4, 4, height_ratios=[0.36, 1, 1, 1], hspace=0.5, wspace=0.4,
                           top=0.90, left=0.06, right=0.97)
@@ -322,7 +323,7 @@ def create_dashboard(tracks: pd.DataFrame, result: GenreModelResult,
              f"{ov['alt_tur']} alt tür · {ov['en_eski_yil']}–{ov['en_yeni_yil']}".replace(",", "."),
              fontsize=11, color=config.TEXT_SECONDARY)
     _kpi(fig.add_subplot(gs[0, 0]), "Medyan şarkı süresi", f"{ov['medyan_sure_dk']:.2f} dk".replace(".", ","),
-         f"1980'ler: {dec.loc["1980'ler", 'duration_min']:.2f} dk")
+         f"1980'ler: {dur_80s:.2f} dk".replace(".", ","))
     _kpi(fig.add_subplot(gs[0, 1]), "Ses yüksekliği artışı",
          f"+{dec['loudness'].iloc[-2] - dec['loudness'].iloc[0]:.1f} dB".replace(".", ","),
          f"{dec.index[0]} → {dec.index[-2]}")
